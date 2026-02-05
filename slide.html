@@ -1,0 +1,2039 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>Chương 1–3 (Premium) — TMĐT & Du lịch Châu Phi Cận Sahara</title>
+
+  <style>
+    :root {
+      --bg-main: #000000;
+      --bg-secondary: #111111;
+
+      --text-primary: #ffffff;
+      --text-secondary: #a1a1a6;
+
+      --accent-blue: #2997ff;
+      --accent-green: #30d158;
+      --accent-orange: #ff9f0a;
+      --accent-red: #ff453a;
+      --accent-purple: #bf5af2;
+      --accent-teal: #64d2ff;
+
+      --card-glass: rgba(28, 28, 30, 0.62);
+
+      --gradient-title: linear-gradient(135deg, #ffffff 0%, #a1a1a6 100%);
+      --font-stack: -apple-system, BlinkMacSystemFont, "SF Pro Display", "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+
+      --pad-x: clamp(18px, 5vw, 80px);
+      --pad-y: clamp(18px, 5vh, 60px);
+
+      --t: 0.9s;
+      --ease: cubic-bezier(0.2, 0.8, 0.2, 1);
+    }
+
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    html, body { height: 100%; }
+
+    body {
+      background-color: var(--bg-main);
+      color: var(--text-primary);
+      font-family: var(--font-stack);
+      overflow: hidden;
+      height: 100vh;
+      width: 100vw;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      background-image:
+        radial-gradient(circle at top right, rgba(41, 151, 255, 0.10), transparent 40%),
+        radial-gradient(circle at bottom left, rgba(191, 90, 242, 0.06), transparent 40%),
+        radial-gradient(circle at 10% 20%, rgba(48, 209, 88, 0.06), transparent 40%),
+        radial-gradient(circle at 90% 80%, rgba(10, 132, 255, 0.06), transparent 40%);
+    }
+
+    /* Viewport */
+    .viewport {
+      width: 100%;
+      height: 100%;
+      position: relative;
+      perspective: 1200px;
+      -webkit-tap-highlight-color: transparent;
+      user-select: none;
+    }
+
+    /* Slide */
+    .slide {
+      position: absolute;
+      inset: 0;
+      padding: var(--pad-y) var(--pad-x);
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+
+      opacity: 0;
+      visibility: hidden;
+      transform: scale(1.08) translateY(22px) translateZ(-90px);
+      filter: blur(10px);
+      transition: all var(--t) var(--ease);
+      z-index: 1;
+    }
+
+    .slide.active {
+      opacity: 1;
+      visibility: visible;
+      transform: scale(1) translateY(0) translateZ(0);
+      filter: blur(0);
+      z-index: 10;
+    }
+
+    /* Unified stagger animation: supports .anim-item & .anim */
+    .slide .anim-item,
+    .slide .anim {
+      opacity: 0;
+      transform: translateY(18px);
+      transition: all 0.6s ease 0.25s;
+      will-change: transform, opacity;
+    }
+    .slide.active .anim-item,
+    .slide.active .anim {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    .slide.active .anim-item:nth-child(2),
+    .slide.active .anim:nth-child(2) { transition-delay: 0.35s; }
+    .slide.active .anim-item:nth-child(3),
+    .slide.active .anim:nth-child(3) { transition-delay: 0.45s; }
+    .slide.active .anim-item:nth-child(4),
+    .slide.active .anim:nth-child(4) { transition-delay: 0.55s; }
+    .slide.active .anim-item:nth-child(5),
+    .slide.active .anim:nth-child(5) { transition-delay: 0.65s; }
+    .slide.active .anim-item:nth-child(6),
+    .slide.active .anim:nth-child(6) { transition-delay: 0.75s; }
+
+    /* Typography (bump minimum sizes to avoid small text) */
+    h1 {
+      font-size: clamp(48px, 6vw, 92px);
+      font-weight: 800;
+      letter-spacing: -1px;
+      background: var(--gradient-title);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      margin-bottom: 18px;
+      line-height: 1.06;
+    }
+
+    h2 {
+      font-size: clamp(18px, 1.25vw, 21px);
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 4px;
+      color: var(--accent-blue);
+      margin-bottom: 16px;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+    h2::before {
+      content: '';
+      width: 28px;
+      height: 2px;
+      background: var(--accent-blue);
+      display: inline-block;
+      flex: 0 0 auto;
+    }
+
+    h3 {
+      font-size: clamp(22px, 2.3vw, 32px);
+      font-weight: 600;
+      margin-bottom: 14px;
+      color: var(--text-primary);
+    }
+
+    p, li {
+      font-size: clamp(18px, 1.8vw, 24px);
+      color: var(--text-secondary);
+      line-height: 1.58;
+      margin-bottom: 12px;
+      font-weight: 400;
+    }
+
+    strong { color: var(--text-primary); font-weight: 600; }
+    em { color: var(--text-primary); opacity: 0.9; }
+
+    ul { list-style: none; }
+    li { display: flex; align-items: flex-start; }
+    li::before {
+      content: "•";
+      color: var(--accent-blue);
+      font-size: 1.2em;
+      line-height: 1.3;
+      margin-right: 12px;
+      flex: 0 0 auto;
+    }
+
+    /* Layout */
+    .grid-2 {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: clamp(22px, 4vw, 60px);
+      align-items: center;
+    }
+    .grid-3 {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 30px;
+    }
+    .grid-4 {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 20px;
+    }
+    .grid-5 {
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      gap: 14px;
+    }
+
+    @media (max-width: 980px) {
+      .grid-2 { grid-template-columns: 1fr; }
+      .grid-3 { grid-template-columns: 1fr; }
+      .grid-4 { grid-template-columns: 1fr 1fr; }
+      .grid-5 { grid-template-columns: 1fr 1fr; }
+    }
+    @media (max-width: 520px) {
+      .grid-4 { grid-template-columns: 1fr; }
+      .grid-5 { grid-template-columns: 1fr; }
+    }
+
+    /* Cards */
+    .glass-card {
+      background: var(--card-glass);
+      backdrop-filter: blur(24px);
+      -webkit-backdrop-filter: blur(24px);
+      border: 1px solid rgba(255, 255, 255, 0.10);
+      border-radius: 24px;
+      padding: clamp(18px, 2.6vw, 40px);
+      box-shadow: 0 18px 40px rgba(0,0,0,0.35);
+    }
+
+    /* Visual Containers */
+    .visual-container,
+    .visual-box {
+      width: 100%;
+      min-height: 320px;
+      border-radius: 24px;
+      position: relative;
+      overflow: hidden;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      background: rgba(255,255,255,0.03);
+      border: 1px solid rgba(255,255,255,0.08);
+    }
+
+    .visual-abstract-1 {
+      background: linear-gradient(45deg, #111, #222);
+      border: 1px solid rgba(255,255,255,0.10);
+    }
+    .visual-abstract-1::after {
+      content: '';
+      position: absolute;
+      width: 160%;
+      height: 160%;
+      background: conic-gradient(from 0deg at 50% 50%,
+        var(--accent-blue), transparent 30%,
+        var(--accent-purple), transparent 60%);
+      animation: spin 20s linear infinite;
+      opacity: 0.30;
+      filter: blur(54px);
+    }
+
+    .visual-paradox {
+      background: linear-gradient(to right, #1a1a1a 50%, #2a2a2a 50%);
+    }
+    .visual-paradox .stat-big {
+      font-size: clamp(72px, 7vw, 120px);
+      font-weight: 900;
+      line-height: 1;
+      position: absolute;
+      top: 50%;
+      transform: translateY(-50%);
+    }
+    .visual-paradox .stat-left { left: 30px; color: var(--accent-red); }
+    .visual-paradox .stat-right { right: 30px; color: var(--accent-teal); }
+
+    .visual-trust {
+      background: radial-gradient(circle at center, #222, #000);
+    }
+    .lock-icon {
+      width: 120px; height: 160px;
+      border: 12px solid var(--accent-blue);
+      border-radius: 20px;
+      position: relative;
+      opacity: 0.95;
+    }
+    .lock-icon::before {
+      content: '';
+      position: absolute;
+      top: -60px; left: 50%;
+      transform: translateX(-50%);
+      width: 80px; height: 80px;
+      border: 12px solid var(--accent-blue);
+      border-bottom: none;
+      border-radius: 40px 40px 0 0;
+    }
+
+    /* Chapter 2 extras (bar chart + shield) */
+    .bar-chart { display: flex; align-items: flex-end; gap: 18px; height: 200px; }
+    .bar { width: 52px; background: var(--accent-green); border-radius: 10px 10px 0 0; position: relative; }
+    .bar-1 { height: 25%; opacity: 0.28; }
+    .bar-2 { height: 95%; box-shadow: 0 0 22px rgba(48, 209, 88, 0.35); }
+    .bar-label {
+      position: absolute;
+      bottom: -30px;
+      left: 50%;
+      transform: translateX(-50%);
+      font-size: 14px; /* bumped */
+      color: #fff;
+      opacity: 0.92;
+      width: 140px;
+      text-align: center;
+      letter-spacing: 0.3px;
+    }
+
+    .shield {
+      width: 120px; height: 140px;
+      background: linear-gradient(135deg, #1c1c1e, #2c2c2e);
+      border: 2px solid var(--accent-blue);
+      border-radius: 0 0 60px 60px;
+      position: relative;
+      display: flex; justify-content: center; align-items: center;
+      font-size: 60px;
+    }
+    .shield::before {
+      content: '';
+      position: absolute;
+      top: -20px;
+      width: 120px;
+      height: 40px;
+      background: inherit;
+      border-top: 2px solid var(--accent-blue);
+    }
+
+    @keyframes spin { 100% { transform: rotate(360deg); } }
+
+    /* Small helper */
+    .pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      padding: 12px 18px;
+      border-radius: 999px;
+      background: rgba(255,255,255,0.06);
+      border: 1px solid rgba(255,255,255,0.12);
+      color: #fff;
+      font-weight: 700;
+    }
+
+    /* Bottom progress */
+    .progress-container {
+      position: fixed;
+      bottom: 34px;
+      left: 50%;
+      transform: translateX(-50%);
+      display: flex;
+      gap: 10px;
+      z-index: 100;
+      pointer-events: none;
+    }
+    .progress-dot {
+      width: 6px;
+      height: 6px;
+      background: #333;
+      border-radius: 50%;
+      transition: all 0.3s ease;
+      opacity: 0.9;
+    }
+    .progress-dot.active {
+      width: 24px;
+      background: var(--text-primary);
+      border-radius: 4px;
+    }
+
+    .progress-bar {
+      position: fixed;
+      bottom: 0;
+      left: 0;
+      height: 4px;
+      background: #222;
+      width: 100%;
+      z-index: 100;
+      pointer-events: none;
+    }
+    .progress-fill {
+      height: 100%;
+      background: var(--text-primary);
+      width: 0%;
+      transition: width 0.45s ease;
+    }
+
+    /* =========================
+       CANVA-LIKE PRESENTATION UI
+    ========================= */
+    :root{
+      --ui-bg: rgba(18,18,20,0.72);
+      --ui-border: rgba(255,255,255,0.12);
+      --ui-shadow: 0 12px 32px rgba(0,0,0,0.45);
+      --ui-radius: 16px;
+    }
+
+    .pres-toolbar{
+      position: fixed;
+      top: 18px;
+      left: 18px;
+      right: 18px;
+      z-index: 999;
+      display: flex;
+      gap: 10px;
+      align-items: center;
+      justify-content: space-between;
+      pointer-events: none;
+    }
+
+    .pres-bar{
+      pointer-events: auto;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 10px 12px;
+      background: var(--ui-bg);
+      border: 1px solid var(--ui-border);
+      border-radius: var(--ui-radius);
+      box-shadow: var(--ui-shadow);
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+    }
+
+    .pres-btn{
+      appearance: none;
+      border: 1px solid rgba(255,255,255,0.10);
+      background: rgba(255,255,255,0.06);
+      color: #fff;
+      border-radius: 12px;
+      padding: 10px 12px;
+      font-weight: 800;
+      font-size: 13px;
+      letter-spacing: 0.2px;
+      cursor: pointer;
+      transition: transform .15s ease, background .15s ease, border-color .15s ease;
+    }
+    .pres-btn:hover{ transform: translateY(-1px); border-color: rgba(255,255,255,0.18); background: rgba(255,255,255,0.09); }
+    .pres-btn:active{ transform: translateY(0); }
+
+    .pres-btn.primary{
+      border-color: rgba(41,151,255,0.45);
+      background: rgba(41,151,255,0.12);
+    }
+
+    .pres-sep{
+      width: 1px; height: 26px;
+      background: rgba(255,255,255,0.10);
+      margin: 0 4px;
+    }
+
+    .pres-pill{
+      color: rgba(255,255,255,0.85);
+      font-size: 12px;
+      font-weight: 900;
+      letter-spacing: 0.8px;
+      text-transform: uppercase;
+      opacity: 0.9;
+    }
+
+    .pres-counter{
+      display:flex; align-items:center; gap:8px;
+      color: rgba(255,255,255,0.85);
+      font-weight: 900;
+      font-size: 13px;
+    }
+    .pres-counter input{
+      width: 68px;
+      padding: 9px 10px;
+      border-radius: 12px;
+      border: 1px solid rgba(255,255,255,0.12);
+      background: rgba(255,255,255,0.06);
+      color: #fff;
+      font-weight: 900;
+      outline: none;
+    }
+    .pres-counter input:focus{
+      border-color: rgba(41,151,255,0.55);
+      box-shadow: 0 0 0 3px rgba(41,151,255,0.14);
+    }
+
+    .pres-timer{
+      font-variant-numeric: tabular-nums;
+      font-weight: 900;
+      letter-spacing: 0.5px;
+      color: rgba(255,255,255,0.9);
+    }
+
+    .pres-panel{
+      position: fixed;
+      top: 78px;
+      left: 18px;
+      width: min(420px, calc(100vw - 36px));
+      max-height: calc(100vh - 130px);
+      z-index: 999;
+      background: var(--ui-bg);
+      border: 1px solid var(--ui-border);
+      border-radius: 18px;
+      box-shadow: var(--ui-shadow);
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+      overflow: hidden;
+      display: none;
+    }
+    .pres-panel.active{ display: block; }
+
+    .pres-panel-header{
+      padding: 12px 14px;
+      display:flex; align-items:center; justify-content: space-between;
+      border-bottom: 1px solid rgba(255,255,255,0.10);
+    }
+    .pres-panel-header strong{ font-size: 13px; letter-spacing: 1px; text-transform: uppercase; color: rgba(255,255,255,0.9); }
+    .pres-panel-body{ padding: 12px; overflow: auto; max-height: calc(100vh - 190px); }
+
+    .thumb-grid{
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+    }
+    .thumb{
+      border-radius: 14px;
+      border: 1px solid rgba(255,255,255,0.12);
+      background: rgba(255,255,255,0.04);
+      padding: 10px;
+      cursor: pointer;
+      transition: transform .15s ease, border-color .15s ease, background .15s ease;
+    }
+    .thumb:hover{ transform: translateY(-2px); border-color: rgba(255,255,255,0.20); background: rgba(255,255,255,0.06); }
+    .thumb .thumb-num{
+      font-weight: 900;
+      color: rgba(255,255,255,0.9);
+      font-size: 12px;
+      margin-bottom: 8px;
+    }
+    .thumb .thumb-title{
+      color: rgba(255,255,255,0.85);
+      font-weight: 900;
+      font-size: 12px;
+      line-height: 1.2;
+    }
+    .thumb .thumb-sub{
+      margin-top: 6px;
+      color: rgba(255,255,255,0.58);
+      font-size: 11px;
+      line-height: 1.25;
+    }
+
+    .notes-box{
+      color: rgba(255,255,255,0.88);
+      font-size: 15px; /* bumped */
+      line-height: 1.6;
+      white-space: pre-wrap;
+    }
+
+    .overlay{
+      position: fixed;
+      inset: 0;
+      z-index: 998;
+      display:none;
+      background: rgba(0,0,0,0.72);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+    }
+    .overlay.active{ display:block; }
+
+    /* Hide speaker notes in main deck */
+    .notes{ display:none !important; }
+
+    /* =========================
+       NEW: Intro slides same style as the deck (dark premium)
+    ========================= */
+    .cover-topline{
+      display:flex;
+      justify-content:space-between;
+      align-items:center;
+      gap: 18px;
+      margin-bottom: 18px;
+      color: rgba(255,255,255,0.6);
+      font-weight: 800;
+      letter-spacing: 1px;
+      text-transform: uppercase;
+      font-size: 14px;
+    }
+
+    .cover-hero{
+      display:flex;
+      flex-direction:column;
+      gap: 14px;
+    }
+
+    .cover-title{
+      font-size: clamp(56px, 7vw, 110px);
+      font-weight: 900;
+      letter-spacing: -1.5px;
+      line-height: 1.0;
+      background: linear-gradient(180deg, #ffffff, #b3b3b8);
+      -webkit-background-clip:text;
+      -webkit-text-fill-color: transparent;
+      margin: 0;
+    }
+
+    .cover-badge{
+      display:inline-flex;
+      align-items:center;
+      gap: 10px;
+      width: fit-content;
+      padding: 12px 16px;
+      border-radius: 16px;
+      background: rgba(255,255,255,0.06);
+      border: 1px solid rgba(255,255,255,0.12);
+      font-weight: 900;
+      letter-spacing: 1px;
+      text-transform: uppercase;
+      color: rgba(255,255,255,0.92);
+    }
+
+    .members-grid{
+      display:grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 14px;
+      margin-top: 18px;
+    }
+    @media (max-width: 720px){
+      .members-grid{ grid-template-columns: 1fr; }
+    }
+    .member-card{
+      padding: 18px 18px;
+      border-radius: 18px;
+      background: rgba(255,255,255,0.05);
+      border: 1px solid rgba(255,255,255,0.10);
+      display:flex;
+      align-items:center;
+      justify-content:space-between;
+      gap: 14px;
+    }
+    .member-name{
+      font-size: clamp(18px, 2.1vw, 26px);
+      font-weight: 900;
+      color: rgba(255,255,255,0.92);
+      letter-spacing: 0.3px;
+    }
+    .member-tag{
+      font-size: 12px;
+      font-weight: 900;
+      letter-spacing: 1px;
+      text-transform: uppercase;
+      color: rgba(255,255,255,0.55);
+    }
+  </style>
+</head>
+
+<body>
+  <div class="viewport" id="deck">
+
+    <!-- =========================
+         INTRO SLIDE 1 — COVER (NOW DARK, MATCHING STYLE)
+    ========================= -->
+    <div class="slide active">
+      <div class="grid-2" style="grid-template-columns: 1.1fr 0.9fr;">
+        <div class="cover-hero">
+          <div class="cover-topline anim-item">
+            <div>UFLS</div>
+            <div>HPCM</div>
+          </div>
+
+          <h2 class="anim-item">Bài thuyết trình</h2>
+          <div class="anim-item">
+            <div class="cover-title">DU LỊCH SỐ</div>
+            <div class="cover-title" style="opacity:0.98;">CẬN SAHARA</div>
+          </div>
+
+          <p class="anim-item" style="font-size: clamp(18px, 2.1vw, 30px); color: var(--text-primary); max-width: 860px;">
+            Thương mại điện tử & Du lịch tại Châu Phi Cận Sahara<br/>
+            <span style="color: var(--text-secondary);">Chương 1–3 (Tổng quan • Literature Review • Methodology)</span>
+          </p>
+
+          <div class="anim-item" style="display:flex; flex-wrap:wrap; gap: 10px; margin-top: 10px;">
+            <span class="cover-badge">NHÓM 4</span>
+            <span class="pill">Space / → bắt đầu</span>
+            <span class="pill">F: Fullscreen</span>
+          </div>
+        </div>
+
+        <div class="visual-container visual-abstract-1 anim-item">
+          <div style="position: absolute; color: white; text-align: center; z-index: 2;">
+            <div style="font-size: 64px; margin-bottom: 18px;">🌍 ✈️ 💻</div>
+            <div style="font-weight: 900; letter-spacing: 4px; opacity: 0.95;">AFRICA DIGITAL</div>
+            <div style="margin-top: 10px; color: rgba(255,255,255,0.60); font-weight:800; letter-spacing:1px; font-size: 14px;">
+              Premium Deck
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <aside class="notes">
+Slide mở đầu:
+- Chủ đề: Du lịch số Cận Sahara
+- Nhóm 4
+- Nhắc điều hướng: Space/→, ←, O overview, N notes, F fullscreen, P presenter.
+      </aside>
+    </div>
+
+    <!-- =========================
+         INTRO SLIDE 2 — MEMBERS (NOW DARK, MATCHING STYLE)
+    ========================= -->
+    <div class="slide">
+      <h2 class="anim-item">Nhóm thực hiện</h2>
+      <h1 class="anim-item" style="font-size: clamp(54px, 6.2vw, 96px);">Thành viên</h1>
+
+      <div class="grid-2 anim-item" style="grid-template-columns: 1.1fr 0.9fr; align-items: start;">
+        <div class="glass-card">
+          <h3 style="margin-bottom: 10px;">Thông tin nhanh</h3>
+          <p style="margin-bottom: 10px;">Chủ đề: <strong>TMĐT & Du lịch tại Châu Phi Cận Sahara</strong></p>
+          <p style="margin-bottom: 0;">Phạm vi: Chương <strong>1–3</strong> (Tổng quan • Tài liệu • Phương pháp).</p>
+
+          <div style="margin-top: 18px; display:flex; flex-wrap:wrap; gap: 10px;">
+            <span class="pill">Space / → tiếp tục</span>
+            <span class="pill">G: Go to slide</span>
+          </div>
+        </div>
+
+        <div class="glass-card">
+          <h3 style="margin-bottom: 10px;">Danh sách</h3>
+          <div class="members-grid">
+            <div class="member-card">
+              <div class="member-name">TRẦN HOÀNG QUÂN</div>
+              <div class="member-tag">Member</div>
+            </div>
+            <div class="member-card">
+              <div class="member-name">LÊ HOÀNG YẾN NHI</div>
+              <div class="member-tag">Member</div>
+            </div>
+            <div class="member-card">
+              <div class="member-name">NGUYỄN VŨ THỤC QUYÊN</div>
+              <div class="member-tag">Member</div>
+            </div>
+            <div class="member-card">
+              <div class="member-name">HUỲNH HỮU TRỌNG</div>
+              <div class="member-tag">Member</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <aside class="notes">
+Slide thành viên:
+- Giới thiệu nhanh nhóm
+- Chuyển vào Chapter 1.
+      </aside>
+    </div>
+
+    <!-- =========================
+         CHƯƠNG 1
+    ========================== -->
+
+    <div class="slide">
+      <div class="grid-2" style="grid-template-columns: 1.2fr 0.8fr;">
+        <div>
+          <h2 class="anim-item">Luận án nghiên cứu</h2>
+          <h1 class="anim-item" style="font-size: clamp(56px, 7vw, 92px);">Chương 1:<br/>Tổng quan</h1>
+          <p class="anim-item" style="font-size: clamp(20px, 2.2vw, 32px); color: var(--text-primary); margin-top: 24px;">
+            Thương mại điện tử & Du lịch<br/>
+            tại Châu Phi Cận Sahara
+          </p>
+          <p class="anim-item" style="margin-top: 34px; color: var(--accent-blue);">
+            Bấm Space để bắt đầu hành trình
+          </p>
+        </div>
+
+        <div class="visual-container visual-abstract-1 anim-item">
+          <div style="position: absolute; color: white; text-align: center; z-index: 2;">
+            <div style="font-size: 56px; margin-bottom: 18px;">🌍 ✈️ 💻</div>
+            <div style="font-weight: 800; letter-spacing: 4px; opacity: 0.95;">AFRICA DIGITAL</div>
+          </div>
+        </div>
+      </div>
+
+      <aside class="notes">
+Slide mở đầu Chương 1: giới thiệu đề tài + bối cảnh.
+      </aside>
+    </div>
+
+    <div class="slide">
+      <h2>1.1 Bối cảnh & Thực trạng</h2>
+      <div class="grid-2">
+        <div class="glass-card anim-item">
+          <h3 style="color: var(--accent-teal)">✨ Cơ hội số</h3>
+          <p>Internet mở ra cánh cửa tiếp cận khách hàng toàn cầu 24/7.</p>
+          <ul>
+            <li>Du lịch là ngành công nghiệp lớn nhất thế giới.</li>
+            <li>Cơ hội thực hiện giao dịch trực tiếp, bỏ qua trung gian.</li>
+          </ul>
+        </div>
+
+        <div class="glass-card anim-item" style="border-color: rgba(255, 69, 58, 0.22);">
+          <h3 style="color: var(--accent-red)">🚧 Thách thức thực tế</h3>
+          <p>Châu Phi đang đối mặt với "Khoảng cách số" (Digital Divide) nghiêm trọng.</p>
+          <ul>
+            <li>Tụt hậu sâu về cơ sở hạ tầng kỹ thuật.</li>
+            <li>TMĐT vừa là cơ hội, nhưng là thách thức triển khai cực lớn.</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+
+    <div class="slide">
+      <h2>1.2 Tầm quan trọng & Nghịch lý</h2>
+      <h1 class="anim-item">Nghịch lý Châu Phi</h1>
+
+      <div class="grid-2 anim-item">
+        <div>
+          <h3>Mũi nhọn kinh tế</h3>
+          <p>Du lịch thay thế cho nông nghiệp và khai khoáng, là nguồn thu ngoại tệ chính.</p>
+
+          <h3 style="margin-top: 34px;">Rào cản</h3>
+          <ul>
+            <li>Vị thế thương lượng yếu trước các hãng lữ hành quốc tế.</li>
+            <li>Khoảng cách địa lý xa, vé máy bay đắt đỏ.</li>
+            <li>Sự thống trị của hệ thống phân phối phương Tây (GDS).</li>
+          </ul>
+        </div>
+
+        <div class="visual-container visual-paradox">
+          <div class="stat-big stat-left">2.7%
+            <span style="font-size: 18px; display: block; text-align: center; color: var(--text-secondary); margin-top: 8px;">
+              Thị phần Châu Phi
+            </span>
+          </div>
+
+          <div style="position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%); font-size: 34px; color: #555;">
+            VS
+          </div>
+
+          <div class="stat-big stat-right">18.3%
+            <span style="font-size: 18px; display: block; text-align: center; color: var(--text-secondary); margin-top: 8px;">
+              Tây Âu (2005)
+            </span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="slide" style="justify-content: center; align-items: center; text-align: center;">
+      <h2 class="anim-item" style="justify-content: center;">Giải pháp chiến lược</h2>
+      <h1 class="anim-item" style="font-size: clamp(42px, 5vw, 74px);">Tái định vị thành "Infomediaries"</h1>
+      <p class="anim-item" style="max-width: 860px; margin: 0 auto 34px auto;">
+        Sử dụng TMĐT để trở thành "Trung gian thông tin", xây dựng thương hiệu uy tín và thu hút khách hàng trực tiếp.
+      </p>
+
+      <div class="glass-card anim-item" style="display: inline-flex; align-items: center; gap: 26px; padding: 26px 40px;">
+        <div style="text-align: center; opacity: 0.55;">
+          <div style="font-size: 40px;">🏢</div>
+          <div style="text-decoration: line-through;">Trung gian cũ</div>
+        </div>
+        <div style="font-size: 38px; color: var(--accent-blue);">→</div>
+        <div style="text-align: center;">
+          <div style="font-size: 56px;">💻🌍</div>
+          <div style="font-weight: 800; color: var(--accent-blue); letter-spacing: 0.3px;">Kết nối trực tiếp</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="slide">
+      <h2>1.3 Bản chất TMĐT trong Du lịch</h2>
+      <div class="grid-2">
+        <div class="anim-item">
+          <h1 style="font-size: clamp(46px, 5.2vw, 82px);">Hàng hóa của niềm tin</h1>
+          <p style="font-size: clamp(20px, 2vw, 28px); color: var(--text-primary);">"Confidence Good"</p>
+          <p>Khách hàng không thể kiểm tra sản phẩm trước khi mua. Chất lượng chỉ biết được sau khi tiêu dùng.</p>
+          <p style="margin-top: 22px; padding-left: 18px; border-left: 4px solid var(--accent-purple);">
+            Do đó, niềm tin phụ thuộc hoàn toàn vào chất lượng thông tin trên Internet.
+          </p>
+        </div>
+
+        <div class="visual-container visual-trust anim-item">
+          <div class="lock-icon"></div>
+          <div style="position: absolute; bottom: 46px; font-weight: 800; letter-spacing: 2px; opacity: 0.9;">
+            TRUST IS DIGITAL
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="slide">
+      <h2>1.3 Chuỗi giá trị & eCRM</h2>
+      <h3 class="anim-item">4 Chiến lược tin học hóa</h3>
+
+      <div class="grid-4 anim-item" style="margin-bottom: 34px;">
+        <div class="glass-card" style="padding: 20px;"><strong style="color: var(--accent-blue)">1. Khai thác:</strong><br/>Tự động hóa, giảm chi phí.</div>
+        <div class="glass-card" style="padding: 20px;"><strong style="color: var(--accent-purple)">2. Nắm bắt:</strong><br/>Thu thập dữ liệu khách hàng.</div>
+        <div class="glass-card" style="padding: 20px;"><strong style="color: var(--accent-orange)">3. Gia tăng:</strong><br/>Kết hợp sản phẩm hấp dẫn.</div>
+        <div class="glass-card" style="padding: 20px;"><strong style="color: var(--accent-teal)">4. Tạo mới:</strong><br/>Định nghĩa lại dịch vụ với đối tác.</div>
+      </div>
+
+      <div class="glass-card anim-item" style="background: rgba(41, 151, 255, 0.10); border: 1px solid var(--accent-blue); display: flex; align-items: center; gap: 26px;">
+        <div style="font-size: 70px;">💎</div>
+        <div>
+          <h3>Vai trò của eCRM (Giữ chân khách hàng)</h3>
+          <p style="font-size: clamp(20px, 2vw, 28px); margin: 0;">
+            Chỉ cần tăng <strong style="font-size: 40px; color: var(--accent-blue);">5%</strong> tỷ lệ giữ chân<br/>
+            → Lợi nhuận tăng từ <strong style="font-size: 40px; color: var(--accent-blue);">25% - 95%</strong>.
+          </p>
+        </div>
+      </div>
+    </div>
+
+    <div class="slide">
+      <h2>1.4 Thực trạng tại Châu Phi</h2>
+      <h1 class="anim-item" style="color: var(--accent-red); -webkit-text-fill-color: initial; background: none;">
+        Rào cản hệ thống
+      </h1>
+
+      <div class="grid-2 anim-item">
+        <div>
+          <h3>Hạ tầng yếu kém (Tại thời điểm nghiên cứu)</h3>
+          <ul>
+            <li><strong style="color: var(--accent-red)">0.1%</strong> người dùng Internet toàn cầu.</li>
+            <li>Chi phí truy cập cực cao (~$704/năm).</li>
+            <li>Thiếu khung pháp lý TMĐT và nhân lực kỹ thuật.</li>
+          </ul>
+        </div>
+
+        <div>
+          <h3>Phân khúc thị trường</h3>
+          <div class="glass-card" style="margin-bottom: 16px;">
+            <strong>Nội địa (Yếu):</strong> Hạn chế do thói quen dùng tiền mặt và kết nối kém.
+          </div>
+          <div class="glass-card" style="background: rgba(100, 210, 255, 0.10);">
+            <strong>Quốc tế (Tiềm năng):</strong> Cơ hội lớn xuất khẩu <em>dịch vụ du lịch</em> (khác với thất bại trong xuất khẩu hàng hóa vật chất).
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="slide">
+      <h2>1.5 Thách thức & Triển vọng</h2>
+      <div class="grid-2 anim-item">
+        <div class="glass-card">
+          <h3 style="color: var(--accent-orange);">⚔️ Tính cạnh tranh & Riêng tư</h3>
+          <p>Sản phẩm phải cạnh tranh được trên phạm vi toàn cầu.</p>
+          <p style="margin-top: 16px;"><strong>Vấn đề Privacy:</strong> Khách Tây Âu/Mỹ rất lo ngại bảo mật dữ liệu, trong khi người Châu Phi ít quan tâm hơn.</p>
+          <p>→ Doanh nghiệp <em>bắt buộc</em> phải tuân thủ chuẩn quốc tế.</p>
+        </div>
+
+        <div class="glass-card" style="display: flex; flex-direction: column; justify-content: center; background: linear-gradient(to top right, rgba(41, 151, 255, 0.20), transparent);">
+          <h3>📈 Triển vọng tài chính</h3>
+          <p>Giao dịch trực tuyến tăng trưởng thần tốc.</p>
+          <div style="font-size: clamp(32px, 3.6vw, 52px); font-weight: 900; margin: 18px 0;">
+            $5 Tỷ <span style="font-size: 16px; color: #666;">(1999)</span>
+            <span style="color: var(--accent-blue);">→</span>
+            $30 Tỷ <span style="font-size: 16px; color: #666;">(2001)</span>
+          </div>
+          <p>Châu Phi cần khai thác tối đa lợi ích kinh tế này.</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="slide">
+      <h2>1.6 - 1.8 Phạm vi & Mục tiêu</h2>
+      <div class="grid-2 anim-item">
+        <div>
+          <h3>Phạm vi: 4 Quốc gia Safari</h3>
+          <div class="grid-4" style="gap: 12px; margin-bottom: 22px;">
+            <div class="glass-card" style="padding: 14px; text-align: center; font-weight: 800;">🇿🇦 Nam Phi<br/><span style="font-size: 13px; font-weight: 600; opacity: 0.75;">(Benchmark)</span></div>
+            <div class="glass-card" style="padding: 14px; text-align: center;">🇰🇪 Kenya</div>
+            <div class="glass-card" style="padding: 14px; text-align: center;">🇿🇼 Zimbabwe</div>
+            <div class="glass-card" style="padding: 14px; text-align: center;">🇺🇬 Uganda</div>
+          </div>
+          <h3>Phương pháp</h3>
+          <p>Sử dụng <strong>"Lý thuyết nền" (Grounded Theory)</strong> để xây dựng mô hình từ dữ liệu thực tế.</p>
+        </div>
+
+        <div>
+          <h3>Mục tiêu nghiên cứu chính</h3>
+          <ul>
+            <li>🔍 <strong>Đánh giá:</strong> Hiện trạng và tác động tiềm năng.</li>
+            <li>🚧 <strong>Xác định Rào cản:</strong> Ngăn cản áp dụng công nghệ.</li>
+            <li>💻 <strong>Kiểm tra Website:</strong> Tính khả dụng (Usability).</li>
+            <li>📝 <strong>Xây dựng Hướng dẫn:</strong> Khuyến nghị thực tế cho DN.</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+
+    <div class="slide" style="text-align:center;">
+      <div class="anim-item">
+        <h1 style="font-size: clamp(56px, 7vw, 104px);">Kết thúc Chương 1</h1>
+        <p style="font-size: clamp(20px, 2.2vw, 34px);">Chuyển sang Chương 2 →</p>
+        <div style="margin-top: 26px;">
+          <span class="pill">Space / → để tiếp tục</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- =========================
+         CHƯƠNG 2
+    ========================== -->
+
+    <div class="slide">
+      <div class="anim">
+        <h2>Chương 2</h2>
+        <h1>Tổng Quan Tài Liệu</h1>
+        <p style="font-size: clamp(20px, 2.2vw, 32px); color: var(--text-primary); margin-top: 14px; max-width: 900px;">
+          Phân tích cơ sở lý thuyết về TMĐT trong du lịch<br/>
+          <span style="color: var(--text-secondary); font-size: clamp(16px, 1.8vw, 24px);">Lợi ích, Thách thức và Rào cản</span>
+        </p>
+      </div>
+
+      <div class="anim" style="margin-top: 38px; display: flex; flex-wrap: wrap; gap: 14px;">
+        <div class="glass-card" style="padding: 16px 26px;">📚 Literature Review</div>
+        <div class="glass-card" style="padding: 16px 26px; border-color: rgba(41,151,255,0.65);">🌍 Developing Countries</div>
+      </div>
+    </div>
+
+    <div class="slide">
+      <h2>2.1 Chiến lược trọng tâm</h2>
+      <div class="grid-2">
+        <div class="anim">
+          <h1 style="font-size: clamp(44px, 4.5vw, 62px);">
+            Từ Giao dịch đến<br/>
+            <span style="color: var(--accent-green); -webkit-text-fill-color: initial; background: none;">Giữ chân khách hàng</span>
+          </h1>
+          <p>TMĐT không chỉ là bán hàng (Transactional), mà là xây dựng lòng trung thành (Retention).</p>
+          <div class="glass-card" style="margin-top: 22px; border-left: 4px solid var(--accent-green);">
+            <p style="font-size: clamp(18px, 1.9vw, 24px); color: #fff; margin: 0;">
+              Tăng <span style="color: var(--accent-green); font-weight: 900;">5%</span> giữ chân khách<br/>
+              → Lợi nhuận tăng <span style="color: var(--accent-green); font-weight: 900;">25% - 95%</span>
+            </p>
+          </div>
+        </div>
+
+        <div class="visual-box anim">
+          <div class="bar-chart">
+            <div class="bar bar-1"><span class="bar-label">Giao dịch cũ</span></div>
+            <div style="font-size: 28px; color: #555; margin-bottom: 18px;">➔</div>
+            <div class="bar bar-2"><span class="bar-label">Lợi nhuận từ Retention</span></div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="slide">
+      <h2>2.2 Lợi ích trong Du lịch</h2>
+      <div class="grid-3 anim">
+        <div class="glass-card">
+          <div style="font-size: 40px; margin-bottom: 14px;">💰</div>
+          <h3>Tăng doanh thu</h3>
+          <p>Thay đổi cách thức kinh doanh, mở rộng thị trường cho Hàng không & Khách sạn.</p>
+        </div>
+
+        <div class="glass-card">
+          <div style="font-size: 40px; margin-bottom: 14px;">📉</div>
+          <h3>Giảm chi phí</h3>
+          <p>Cắt giảm chi phí quản lý (overheads), loại bỏ hoa hồng trung gian & phí tiếp thị.</p>
+        </div>
+
+        <div class="glass-card">
+          <div style="font-size: 40px; margin-bottom: 14px;">🦁</div>
+          <h3>Sản phẩm phức hợp</h3>
+          <p>Hỗ trợ bán các tour Safari phức tạp (Complex products) giúp khách ra quyết định nhanh hơn.</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="slide">
+      <h2>2.3 & 2.4 Tri thức & Thay đổi</h2>
+      <div class="grid-2">
+        <div class="anim">
+          <h3>🧠 Chuyển giao tri thức</h3>
+          <p style="color: var(--accent-purple); font-weight: 800;">"What it knows &gt; What it owns"</p>
+          <p>Lợi thế cạnh tranh nằm ở tri thức.</p>
+          <ul>
+            <li><strong>Cá nhân hóa:</strong> Tùy chỉnh nội dung (VD: Thông tin cho người khuyết tật).</li>
+            <li><strong>Quy trình:</strong> Thu nhận → Phân phối → Ứng dụng.</li>
+          </ul>
+        </div>
+
+        <div class="anim">
+          <h3>⚙️ Quản trị sự thay đổi</h3>
+          <div class="glass-card" style="border-color: rgba(255,159,10,0.55);">
+            <p><strong style="color: var(--accent-orange)">Tái cấu trúc (BPR):</strong> TMĐT đòi hỏi thay đổi quy trình cũ.</p>
+            <p><strong>Thách thức Châu Phi:</strong></p>
+            <ul>
+              <li>Nền kinh tế tiền mặt vs Thẻ tín dụng.</li>
+              <li>Lãnh đạo cần coi CNTT là Đầu tư, không phải Chi phí.</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="slide">
+      <h2>2.5 Niềm tin - Bảo mật - Riêng tư</h2>
+      <div class="grid-2">
+        <div class="anim">
+          <h3>Hàng hóa niềm tin</h3>
+          <p style="font-style: italic;">(Confidence Goods)</p>
+          <p>Khách hàng không thể thử trước khi mua ➔ Niềm tin là sống còn.</p>
+
+          <div style="margin-top: 22px;">
+            <div style="margin-bottom: 12px;">
+              <span style="color: var(--accent-teal); font-weight: 900;">🔒 Bảo mật (Security):</span>
+              <span style="font-size: 18px;">Vấn đề kỹ thuật (SSL, Firewall).</span>
+            </div>
+            <div>
+              <span style="color: var(--accent-blue); font-weight: 900;">🤝 Niềm tin (Trust):</span>
+              <span style="font-size: 18px;">Vấn đề tâm lý (Ẩn danh, công bằng).</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="visual-box anim" style="background: radial-gradient(circle, #222, #000); border-color: rgba(41,151,255,0.25);">
+          <div class="shield">🛡️</div>
+          <div style="position: absolute; bottom: 34px; font-size: 13px; letter-spacing: 2px; opacity: 0.9;">
+            PRIVACY SHIELD
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="slide">
+      <h2>2.6 Khả năng tiếp cận</h2>
+      <div class="anim" style="text-align: center; margin-bottom: 26px;">
+        <h1 style="font-size: clamp(38px, 4vw, 52px);">Không bỏ lại ai phía sau</h1>
+      </div>
+
+      <div class="grid-2 anim">
+        <div class="glass-card">
+          <h3>⚡ Tính khả dụng (Usability)</h3>
+          <p>Thân thiện với người dùng.</p>
+          <p>Dễ điều hướng.</p>
+          <p>Tốc độ tải trang nhanh.</p>
+          <div style="margin-top: 16px; font-size: 13px; opacity: 0.6;">Công cụ đo: LIFT</div>
+        </div>
+
+        <div class="glass-card">
+          <h3>♿ Khả năng tiếp cận (Accessibility)</h3>
+          <p>Tiêu chuẩn W3C / WCAG.</p>
+          <p>Hỗ trợ người khuyết tật & người già.</p>
+          <p>Đảm bảo mọi người đều tương tác được.</p>
+          <div style="margin-top: 16px; font-size: 13px; opacity: 0.6;">Công cụ đo: Bobby</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="slide">
+      <h2>2.7 Rào cản áp dụng</h2>
+      <p class="anim" style="margin-bottom: 18px;">5 Nhóm rào cản chính kìm hãm sự phát triển:</p>
+
+      <div class="grid-5 anim">
+        <div class="glass-card" style="padding: 18px; text-align: center;">
+          <div style="font-size: 30px; margin-bottom: 8px;">🏗️</div>
+          <div style="font-size: 15px; font-weight: 900; color: var(--accent-teal); letter-spacing: 0.3px;">Hạ tầng</div>
+          <div style="font-size: 14px; margin-top: 10px; color: #888;">Net chậm, phí cao</div>
+        </div>
+
+        <div class="glass-card" style="padding: 18px; text-align: center;">
+          <div style="font-size: 30px; margin-bottom: 8px;">🏢</div>
+          <div style="font-size: 15px; font-weight: 900; color: var(--accent-purple); letter-spacing: 0.3px;">Tổ chức</div>
+          <div style="font-size: 14px; margin-top: 10px; color: #888;">Thiếu chiến lược, SMEs</div>
+        </div>
+
+        <div class="glass-card" style="padding: 18px; text-align: center;">
+          <div style="font-size: 30px; margin-bottom: 8px;">💸</div>
+          <div style="font-size: 15px; font-weight: 900; color: var(--accent-green); letter-spacing: 0.3px;">Tài chính</div>
+          <div style="font-size: 14px; margin-top: 10px; color: #888;">Vốn ít, rủi ro cao</div>
+        </div>
+
+        <div class="glass-card" style="padding: 18px; text-align: center;">
+          <div style="font-size: 30px; margin-bottom: 8px;">🧠</div>
+          <div style="font-size: 15px; font-weight: 900; color: var(--accent-orange); letter-spacing: 0.3px;">Hành vi</div>
+          <div style="font-size: 14px; margin-top: 10px; color: #888;">Ngại thay đổi</div>
+        </div>
+
+        <div class="glass-card" style="padding: 18px; text-align: center;">
+          <div style="font-size: 30px; margin-bottom: 8px;">⚖️</div>
+          <div style="font-size: 15px; font-weight: 900; color: var(--accent-red); letter-spacing: 0.3px;">Pháp lý</div>
+          <div style="font-size: 14px; margin-top: 10px; color: #888;">Thiếu luật, gian lận</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="slide">
+      <div class="anim" style="text-align: center;">
+        <h2 style="justify-content: center;">Tổng kết Chương 2</h2>
+        <h1 style="font-size: clamp(42px, 4.5vw, 64px);">Tiềm năng lớn,<br/>Thực thi hạn chế</h1>
+
+        <div style="max-width: 860px; margin: 26px auto 0 auto; text-align: left;">
+          <div class="glass-card">
+            <p>✅ TMĐT có vai trò chiến lược không thể phủ nhận.</p>
+            <p>⚠️ Tuy nhiên, website du lịch Châu Phi hiện tại chủ yếu là <strong>Level 1 (Cung cấp thông tin)</strong>.</p>
+            <p>❌ Thiếu hụt nghiêm trọng các chức năng giao dịch và chăm sóc khách hàng so với phương Tây.</p>
+          </div>
+        </div>
+      </div>
+
+      <aside class="notes">
+Chốt Chapter 2:
+- Role của TMĐT là chiến lược
+- Nhưng website vẫn chủ yếu Level 1
+- Dẫn sang Chapter 3: phương pháp nghiên cứu để đo/đánh giá.
+      </aside>
+    </div>
+
+    <!-- =========================
+         CHƯƠNG 3
+    ========================== -->
+
+    <div class="slide">
+      <div class="grid-2" style="grid-template-columns: 1.15fr 0.85fr;">
+        <div>
+          <h2 class="anim-item">Chapter 3</h2>
+          <h1 class="anim-item">Research<br/>Methodology</h1>
+
+          <p class="anim-item" style="font-size: clamp(18px, 2vw, 28px); color: var(--text-primary); max-width: 900px;">
+            Phương pháp nghiên cứu nhằm thấu hiểu hiện tượng TMĐT trong bối cảnh thực tế Châu Phi
+            để trả lời các câu hỏi nghiên cứu đã nêu trước đó.
+          </p>
+
+          <div class="anim-item" style="margin-top: 22px; display:flex; flex-wrap:wrap; gap: 12px;">
+            <span class="pill">Interpretivist</span>
+            <span class="pill">Grounded Theory</span>
+            <span class="pill">Cross-sectional</span>
+          </div>
+
+          <p class="anim-item" style="margin-top: 26px; color: var(--accent-blue);">
+            Space / → để đi tiếp
+          </p>
+        </div>
+
+        <div class="visual-container anim-item" style="background: linear-gradient(135deg, rgba(41,151,255,0.16), rgba(191,90,242,0.10), rgba(255,255,255,0.02)); border-color: rgba(255,255,255,0.10);">
+          <div style="position:absolute; inset:0; background: radial-gradient(circle at 30% 30%, rgba(41,151,255,0.25), transparent 55%),
+                                                  radial-gradient(circle at 70% 70%, rgba(191,90,242,0.18), transparent 55%);
+                      filter: blur(8px); opacity: 0.9;"></div>
+          <div style="position: relative; z-index: 2; text-align:center; padding: 20px;">
+            <div style="font-size: 64px; margin-bottom: 14px;">🧭</div>
+            <div style="font-weight: 900; letter-spacing: 3px; opacity: 0.95;">METHOD MAP</div>
+            <div style="margin-top: 10px; color: var(--text-secondary); font-size: 14px; letter-spacing: 1px;">
+              Context • Meaning • Evidence
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <aside class="notes">
+Preface Chapter 3:
+- Thiếu dữ liệu TMĐT Châu Phi → dùng primary data.
+- Mục tiêu: giải thích/hiểu hiện tượng trong bối cảnh thực.
+      </aside>
+    </div>
+
+    <div class="slide">
+      <h2>3.1 Giới thiệu</h2>
+      <div class="grid-2">
+        <div class="glass-card anim-item">
+          <h3 style="color: var(--accent-teal)">🎯 Tính đa dạng của đối tượng</h3>
+          <p>TMĐT trải rộng từ doanh nghiệp gia đình nhỏ đến tập đoàn đa quốc gia.</p>
+          <ul>
+            <li>Nhiều quy mô và mô hình tổ chức khác nhau.</li>
+            <li>Bối cảnh chính trị – kinh tế – xã hội không đồng nhất.</li>
+            <li>Cần phương pháp luận “ôm được” sự đa dạng này.</li>
+          </ul>
+        </div>
+
+        <div class="glass-card anim-item" style="border-color: rgba(255,159,10,0.25);">
+          <h3 style="color: var(--accent-orange)">🧪 Dữ liệu gốc (Primary Data)</h3>
+          <p>Thiếu dữ liệu công bố về triển khai TMĐT tại Châu Phi → phải thu thập trực tiếp.</p>
+          <ul>
+            <li>Khảo sát website của từng tổ chức.</li>
+            <li>Bảng câu hỏi gửi quản lý/nhân sự IT.</li>
+            <li>Đảm bảo bám sát thực tế vận hành.</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+
+    <div class="slide">
+      <h2>3.2 Triết lý nghiên cứu</h2>
+      <div class="grid-2">
+        <div class="anim-item">
+          <h1 style="font-size: clamp(44px, 4.8vw, 74px);">Epistemology</h1>
+          <p style="font-size: clamp(18px, 1.9vw, 26px); color: var(--text-primary);">
+            Tác giả so sánh 2 trường phái: <strong>Thực chứng</strong> vs <strong>Diễn giải</strong>.
+          </p>
+
+          <div class="glass-card" style="margin-top: 18px; border-left: 4px solid var(--accent-purple);">
+            <p style="margin:0;">
+              <strong style="color: var(--accent-purple)">Lựa chọn:</strong> <strong>Interpretivist</strong> — vì TMĐT không chỉ là công nghệ,
+              mà còn là <em>niềm tin</em>, <em>tương tác</em>, và <em>ngữ cảnh xã hội</em>.
+            </p>
+          </div>
+        </div>
+
+        <div class="anim-item" style="display:flex; flex-direction:column; gap: 16px;">
+          <div class="glass-card" style="border-color: rgba(41,151,255,0.30);">
+            <h3 style="color: var(--accent-blue)">📊 Positivist (Thực chứng)</h3>
+            <ul>
+              <li>Thực tế khách quan, đo lường được.</li>
+              <li>Dữ liệu thống kê, mô hình toán học.</li>
+              <li>Thường dùng thí nghiệm & khảo sát quy mô lớn.</li>
+            </ul>
+          </div>
+
+          <div class="glass-card" style="border-color: rgba(191,90,242,0.30);">
+            <h3 style="color: var(--accent-purple)">🧩 Interpretivist (Diễn giải)</h3>
+            <ul>
+              <li>Thực tế xã hội gắn với con người & ý nghĩa.</li>
+              <li>Hiểu “tại sao” & “như thế nào” trong bối cảnh.</li>
+              <li>Phù hợp với hiện tượng mới, dữ liệu ít, nhiều biến số.</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="slide">
+      <h2>3.3 Phương pháp tiếp cận</h2>
+
+      <div class="grid-2 anim-item">
+        <div>
+          <h3>📍 Idiographic Research</h3>
+          <p>Tập trung hiểu hiện tượng trong bối cảnh <strong>riêng biệt</strong> (Sub-Sahara Africa).</p>
+
+          <h3 style="margin-top: 20px;">🧱 Grounded Theory</h3>
+          <p>Xây dựng lý thuyết từ dữ liệu thực tế (không kiểm chứng lý thuyết có sẵn).</p>
+
+          <div class="glass-card" style="margin-top: 18px; border-left: 4px solid var(--accent-teal);">
+            <p style="margin:0;">
+              Vì TMĐT tại Châu Phi là lĩnh vực mới & thiếu dữ liệu thực nghiệm,
+              nghiên cứu dùng dữ liệu thu được để <strong>khám phá</strong> khái niệm và mối quan hệ mới.
+            </p>
+          </div>
+        </div>
+
+        <div class="visual-box" style="background: radial-gradient(circle at 30% 20%, rgba(100,210,255,0.20), transparent 55%),
+                                             radial-gradient(circle at 70% 80%, rgba(48,209,88,0.14), transparent 55%),
+                                             rgba(255,255,255,0.03);">
+          <div style="position:absolute; top: 22px; left: 22px; font-size: 13px; color:#777; letter-spacing: 2px; text-transform: uppercase;">
+            build theory from data
+          </div>
+
+          <div style="position: relative; display:flex; flex-direction:column; gap: 14px; width: min(520px, 92%);">
+            <div class="glass-card" style="padding: 18px; border-color: rgba(255,255,255,0.10);">
+              <strong style="color: var(--accent-blue)">Collect</strong> → Website + Questionnaires
+            </div>
+            <div class="glass-card" style="padding: 18px; border-color: rgba(255,255,255,0.10);">
+              <strong style="color: var(--accent-purple)">Code</strong> → Concepts / Themes
+            </div>
+            <div class="glass-card" style="padding: 18px; border-color: rgba(255,255,255,0.10);">
+              <strong style="color: var(--accent-teal)">Connect</strong> → Relationships / Model
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="slide">
+      <h2>3.4 Thiết kế nghiên cứu</h2>
+      <div class="grid-2">
+        <div class="glass-card anim-item">
+          <h3 style="color: var(--accent-orange)">⏱️ Cross-sectional Surveys</h3>
+          <p>Thu thập dữ liệu tại <strong>một thời điểm</strong> để mô tả thực trạng (không theo dõi dài hạn).</p>
+          <ul>
+            <li>Phù hợp khi nguồn lực hạn chế.</li>
+            <li>Tập trung “ảnh chụp” hiện trạng TMĐT.</li>
+          </ul>
+        </div>
+
+        <div class="glass-card anim-item" style="border-color: rgba(255,69,58,0.22);">
+          <h3 style="color: var(--accent-red)">🎛️ Sampling (phi xác suất)</h3>
+          <ul>
+            <li><strong>Judgement sampling:</strong> chọn 4 quốc gia Safari tiêu biểu.</li>
+            <li><strong>Availability sampling:</strong> chọn tổ chức có liên hệ công khai trên Internet/hiệp hội.</li>
+            <li>Do không xác định chính xác “tổng thể” DN du lịch tại Châu Phi.</li>
+          </ul>
+          <div style="margin-top: 14px; display:flex; flex-wrap:wrap; gap: 10px;">
+            <span class="pill">🇿🇦 Nam Phi</span>
+            <span class="pill">🇰🇪 Kenya</span>
+            <span class="pill">🇿🇼 Zimbabwe</span>
+            <span class="pill">🇺🇬 Uganda</span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="slide">
+      <h2>3.5 Thu thập dữ liệu</h2>
+      <div class="grid-3 anim-item">
+        <div class="glass-card">
+          <div style="font-size: 40px; margin-bottom: 12px;">🖥️</div>
+          <h3>Website Analysis</h3>
+          <p>Quan sát chức năng, nội dung, cấu trúc website để đánh giá mức TMĐT.</p>
+          <ul>
+            <li>Tính năng</li>
+            <li>UX/điều hướng</li>
+            <li>Nội dung & niềm tin</li>
+          </ul>
+        </div>
+
+        <div class="glass-card">
+          <div style="font-size: 40px; margin-bottom: 12px;">📝</div>
+          <h3>Questionnaires</h3>
+          <p>Gửi quản lý/nhân sự IT để hiểu nhận thức, khó khăn, kế hoạch.</p>
+          <ul>
+            <li>Thang Likert 1–5</li>
+            <li>Định lượng thái độ</li>
+            <li>Rào cản triển khai</li>
+          </ul>
+        </div>
+
+        <div class="glass-card">
+          <div style="font-size: 40px; margin-bottom: 12px;">⚖️</div>
+          <h3>Benchmarking</h3>
+          <p>So sánh website Châu Phi với Mỹ/Châu Âu để làm rõ khoảng cách phát triển.</p>
+          <ul>
+            <li>Feature gap</li>
+            <li>Trust signals</li>
+            <li>Service maturity</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+
+    <div class="slide">
+      <h2>3.6 Mức độ trưởng thành TMĐT</h2>
+
+      <div class="anim-item" style="max-width: 980px;">
+        <h1 style="font-size: clamp(44px, 4.8vw, 74px);">Maturity Levels</h1>
+        <p style="font-size: clamp(18px, 1.9vw, 26px); color: var(--text-primary);">
+          Phân loại tổ chức thành 3 cấp độ dựa trên tính năng website.
+        </p>
+      </div>
+
+      <div class="grid-3 anim-item" style="margin-top: 24px;">
+        <div class="glass-card" style="border-color: rgba(41,151,255,0.30);">
+          <h3 style="color: var(--accent-blue)">Level 1</h3>
+          <p><strong>Information-only</strong></p>
+          <ul>
+            <li>Thông tin tĩnh, như “tờ rơi điện tử”.</li>
+            <li>Không có tương tác đáng kể.</li>
+          </ul>
+        </div>
+
+        <div class="glass-card" style="border-color: rgba(255,159,10,0.30);">
+          <h3 style="color: var(--accent-orange)">Level 2</h3>
+          <p><strong>Limited Interaction</strong></p>
+          <ul>
+            <li>Email / form yêu cầu.</li>
+            <li>Xử lý đặt dịch vụ vẫn thủ công.</li>
+          </ul>
+        </div>
+
+        <div class="glass-card" style="border-color: rgba(48,209,88,0.30);">
+          <h3 style="color: var(--accent-green)">Level 3</h3>
+          <p><strong>Fully-fledged E-commerce</strong></p>
+          <ul>
+            <li>Đặt chỗ & thanh toán realtime.</li>
+            <li>Có lưu trữ dữ liệu khách hàng.</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+
+    <div class="slide">
+      <h2>3.7 Ý nghĩa phương pháp luận</h2>
+      <div class="grid-2 anim-item">
+        <div class="glass-card">
+          <h3 style="color: var(--accent-teal)">✅ Giá trị thực nghiệm</h3>
+          <p>Cách tiếp cận này phản ánh đúng thực trạng tại các tổ chức du lịch Châu Phi.</p>
+          <ul>
+            <li>Tránh kết luận suy đoán.</li>
+            <li>Tăng độ tin cậy cho phân tích.</li>
+            <li>Tạo nền vững cho khuyến nghị.</li>
+          </ul>
+        </div>
+
+        <div class="glass-card" style="background: linear-gradient(135deg, rgba(41,151,255,0.18), transparent);">
+          <h3>🧩 Liên kết các chương sau</h3>
+          <p>Chương 3 tạo nền tảng để người đọc tin tưởng kết quả phân tích và thảo luận ở các chương tiếp theo.</p>
+          <div style="margin-top: 16px; display:flex; flex-wrap:wrap; gap: 10px;">
+            <span class="pill">Evidence</span>
+            <span class="pill">Rigor</span>
+            <span class="pill">Practical Value</span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="slide" style="text-align:center;">
+      <div class="anim-item">
+        <h1 style="font-size: clamp(56px, 7vw, 104px);">Kết thúc Chương 3</h1>
+        <p style="font-size: clamp(20px, 2.2vw, 34px);">Sẵn sàng sang Chương 4 →</p>
+        <div style="margin-top: 26px;">
+          <span class="pill">Space / → để tiếp tục</span>
+        </div>
+      </div>
+
+      <aside class="notes">
+Kết Chapter 3:
+- Interpretivist + grounded theory + cross-sectional + non-probability sampling.
+- Dẫn sang Chapter 4: survey đo hiệu quả website.
+      </aside>
+    </div>
+
+  </div><!-- /viewport -->
+
+  <!-- Bottom progress -->
+  <div class="progress-container" id="progressDots"></div>
+  <div class="progress-bar"><div class="progress-fill" id="progressFill"></div></div>
+
+  <!-- =========================
+     Presentation UI (Canva-like)
+  ========================= -->
+  <div class="pres-toolbar">
+    <div class="pres-bar" style="gap:8px;">
+      <button class="pres-btn" id="btnNav">☰ Slides</button>
+      <button class="pres-btn" id="btnOverview">▦ Overview</button>
+      <button class="pres-btn" id="btnNotes">📝 Notes</button>
+      <span class="pres-sep"></span>
+
+      <button class="pres-btn" id="btnPrev">←</button>
+      <button class="pres-btn primary" id="btnNext">→</button>
+
+      <div class="pres-counter">
+        <span>#</span>
+        <input id="gotoInput" type="number" min="1" value="1" />
+        <span id="totalSlides">/ 0</span>
+        <button class="pres-btn" id="btnGo">Go</button>
+      </div>
+
+      <span class="pres-sep"></span>
+      <div class="pres-timer" id="timer">00:00</div>
+      <button class="pres-btn" id="btnTimer">⏱</button>
+    </div>
+
+    <div class="pres-bar">
+      <span class="pres-pill" id="slideLabel">Slide 1</span>
+      <span class="pres-sep"></span>
+      <button class="pres-btn" id="btnPresenter">🖥 Presenter</button>
+      <button class="pres-btn" id="btnFull">⛶ Fullscreen</button>
+    </div>
+  </div>
+
+  <div class="overlay" id="overlay"></div>
+
+  <!-- Slide Navigator -->
+  <div class="pres-panel" id="panelNav">
+    <div class="pres-panel-header">
+      <strong>Slides</strong>
+      <button class="pres-btn" id="btnCloseNav">✕</button>
+    </div>
+    <div class="pres-panel-body">
+      <div class="thumb-grid" id="thumbGrid"></div>
+    </div>
+  </div>
+
+  <!-- Notes Panel -->
+  <div class="pres-panel" id="panelNotes" style="left:auto; right:18px; width:min(520px, calc(100vw - 36px));">
+    <div class="pres-panel-header">
+      <strong>Speaker Notes</strong>
+      <button class="pres-btn" id="btnCloseNotes">✕</button>
+    </div>
+    <div class="pres-panel-body">
+      <div class="notes-box" id="notesBox">—</div>
+    </div>
+  </div>
+
+  <script>
+    // ===== Core deck =====
+    const slides = Array.from(document.querySelectorAll('.slide'));
+    let current = 0;
+    let isAnimating = false;
+
+    // Bottom progress UI
+    const progressDotsEl = document.getElementById('progressDots');
+    const progressFill = document.getElementById('progressFill');
+    let dots = [];
+
+    // ===== New UI elements =====
+    const overlay = document.getElementById('overlay');
+
+    const panelNav = document.getElementById('panelNav');
+    const panelNotes = document.getElementById('panelNotes');
+    const thumbGrid = document.getElementById('thumbGrid');
+
+    const btnNav = document.getElementById('btnNav');
+    const btnOverview = document.getElementById('btnOverview');
+    const btnNotes = document.getElementById('btnNotes');
+    const btnCloseNav = document.getElementById('btnCloseNav');
+    const btnCloseNotes = document.getElementById('btnCloseNotes');
+
+    const btnPrev = document.getElementById('btnPrev');
+    const btnNext = document.getElementById('btnNext');
+
+    const gotoInput = document.getElementById('gotoInput');
+    const btnGo = document.getElementById('btnGo');
+    const totalSlides = document.getElementById('totalSlides');
+    const slideLabel = document.getElementById('slideLabel');
+
+    const btnFull = document.getElementById('btnFull');
+    const btnPresenter = document.getElementById('btnPresenter');
+
+    const timerEl = document.getElementById('timer');
+    const btnTimer = document.getElementById('btnTimer');
+
+    // ===== Helpers =====
+    function clampIndex(i){ return Math.max(0, Math.min(slides.length - 1, i)); }
+
+    function extractTitle(slide){
+      const h2 = slide.querySelector('h2');
+      const h1 = slide.querySelector('h1');
+      const h3 = slide.querySelector('h3');
+      const t = (h2?.textContent || h1?.textContent || h3?.textContent || '').trim();
+      return t || 'Untitled';
+    }
+
+    function extractSub(slide){
+      const p = slide.querySelector('p');
+      const s = (p?.textContent || '').trim().replace(/\s+/g,' ');
+      return s ? (s.length > 72 ? s.slice(0, 72) + '…' : s) : '';
+    }
+
+    function getNotes(slide){
+      const notes = slide.querySelector('.notes');
+      if (notes) return notes.textContent.trim();
+      const dn = slide.getAttribute('data-notes');
+      return dn ? dn.trim() : '';
+    }
+
+    function setActive(index){
+      if (isAnimating) return;
+      index = clampIndex(index);
+      if (index === current) return;
+
+      isAnimating = true;
+      slides[current].classList.remove('active');
+      current = index;
+      slides[current].classList.add('active');
+
+      syncUI();
+      setTimeout(()=>{ isAnimating = false; }, 950);
+    }
+
+    function next(){ setActive(current + 1); }
+    function prev(){ setActive(current - 1); }
+
+    function closePanels(){
+      panelNav.classList.remove('active');
+      panelNotes.classList.remove('active');
+      overlay.classList.remove('active');
+    }
+
+    function openPanel(panel){
+      overlay.classList.add('active');
+      if (panel === panelNav) {
+        panelNav.classList.add('active');
+        panelNotes.classList.remove('active');
+      } else if (panel === panelNotes) {
+        panelNotes.classList.add('active');
+        panelNav.classList.remove('active');
+      }
+    }
+
+    function togglePanel(panel){
+      const active = panel.classList.contains('active');
+      if (active) closePanels();
+      else openPanel(panel);
+    }
+
+    function escapeHtml(str){
+      return String(str)
+        .replaceAll('&','&amp;')
+        .replaceAll('<','&lt;')
+        .replaceAll('>','&gt;')
+        .replaceAll('"','&quot;')
+        .replaceAll("'","&#039;");
+    }
+
+    function buildThumbnails(){
+      thumbGrid.innerHTML = '';
+      slides.forEach((s, i)=>{
+        const thumb = document.createElement('div');
+        thumb.className = 'thumb';
+        thumb.innerHTML = `
+          <div class="thumb-num">#${i+1}</div>
+          <div class="thumb-title">${escapeHtml(extractTitle(s))}</div>
+          <div class="thumb-sub">${escapeHtml(extractSub(s))}</div>
+        `;
+        thumb.addEventListener('click', ()=>{
+          closePanels();
+          if (overviewOn) closeOverview();
+          setActive(i);
+        });
+        thumbGrid.appendChild(thumb);
+      });
+    }
+
+    function buildDots(){
+      progressDotsEl.innerHTML = '';
+      dots = slides.map((_, i)=>{
+        const d = document.createElement('div');
+        d.className = 'progress-dot' + (i===0 ? ' active' : '');
+        progressDotsEl.appendChild(d);
+        return d;
+      });
+    }
+
+    // ===== Overview mode (grid) =====
+    let overviewOn = false;
+    let overviewEl = null;
+
+    function openOverview(){
+      if (overviewOn) return;
+      overviewOn = true;
+
+      closePanels();
+      overlay.classList.add('active');
+
+      overviewEl = document.createElement('div');
+      overviewEl.style.position = 'fixed';
+      overviewEl.style.inset = '70px 18px 18px 18px';
+      overviewEl.style.zIndex = '999';
+      overviewEl.style.background = 'rgba(18,18,20,0.55)';
+      overviewEl.style.border = '1px solid rgba(255,255,255,0.10)';
+      overviewEl.style.borderRadius = '18px';
+      overviewEl.style.boxShadow = '0 20px 60px rgba(0,0,0,0.55)';
+      overviewEl.style.backdropFilter = 'blur(18px)';
+      overviewEl.style.overflow = 'auto';
+      overviewEl.style.padding = '14px';
+
+      const grid = document.createElement('div');
+      grid.style.display = 'grid';
+      grid.style.gridTemplateColumns = 'repeat(auto-fit, minmax(240px, 1fr))';
+      grid.style.gap = '12px';
+
+      slides.forEach((s, i)=>{
+        const card = document.createElement('div');
+        card.style.border = '1px solid rgba(255,255,255,0.12)';
+        card.style.borderRadius = '16px';
+        card.style.background = 'rgba(255,255,255,0.04)';
+        card.style.padding = '14px';
+        card.style.cursor = 'pointer';
+        card.style.transition = 'transform .15s ease, background .15s ease, border-color .15s ease';
+
+        card.addEventListener('mouseenter', ()=>{ card.style.transform = 'translateY(-2px)'; card.style.background='rgba(255,255,255,0.06)'; card.style.borderColor='rgba(255,255,255,0.20)'; });
+        card.addEventListener('mouseleave', ()=>{ card.style.transform = 'translateY(0)'; card.style.background='rgba(255,255,255,0.04)'; card.style.borderColor='rgba(255,255,255,0.12)'; });
+
+        const t = extractTitle(s);
+        const sub = extractSub(s);
+        card.innerHTML = `
+          <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:10px;">
+            <div style="font-weight:900; color:#fff; opacity:.9; font-size:12px;">#${i+1}</div>
+            <div style="font-size:11px; color: rgba(255,255,255,0.55);">${i === current ? 'CURRENT' : ''}</div>
+          </div>
+          <div style="font-weight:900; color: rgba(255,255,255,0.92); line-height:1.2;">${escapeHtml(t)}</div>
+          <div style="margin-top:8px; color: rgba(255,255,255,0.60); font-size:12px; line-height:1.25;">${escapeHtml(sub)}</div>
+        `;
+        card.addEventListener('click', ()=>{
+          closeOverview();
+          setActive(i);
+        });
+        grid.appendChild(card);
+      });
+
+      overviewEl.appendChild(grid);
+      document.body.appendChild(overviewEl);
+    }
+
+    function closeOverview(){
+      overviewOn = false;
+      if (overviewEl) overviewEl.remove();
+      overviewEl = null;
+      overlay.classList.remove('active');
+    }
+
+    function toggleOverview(){
+      if (overviewOn) closeOverview();
+      else openOverview();
+    }
+
+    // ===== Fullscreen =====
+    async function toggleFullscreen(){
+      try{
+        if (!document.fullscreenElement) {
+          await document.documentElement.requestFullscreen({ navigationUI: "hide" });
+        } else {
+          await document.exitFullscreen();
+        }
+      } catch(e){ /* ignore */ }
+    }
+
+    // ===== Notes sync =====
+    function syncNotes(){
+      const notesText = getNotes(slides[current]);
+      const box = document.getElementById('notesBox');
+      box.textContent = notesText ? notesText : '— (Thêm ghi chú bằng <aside class="notes">...</aside> trong slide)';
+    }
+
+    // ===== Counter / labels / progress =====
+    function syncUI(){
+      gotoInput.value = String(current + 1);
+      totalSlides.textContent = `/ ${slides.length}`;
+      slideLabel.textContent = `Slide ${current + 1} / ${slides.length}`;
+
+      const percent = ((current + 1) / slides.length) * 100;
+      progressFill.style.width = percent + '%';
+
+      dots.forEach((d, i)=> d.classList.toggle('active', i === current));
+
+      syncNotes();
+      broadcastPresenter();
+    }
+
+    // ===== Timer =====
+    let timerRunning = false;
+    let timerStart = 0;
+    let timerInterval = null;
+
+    function formatTime(ms){
+      const totalSec = Math.floor(ms / 1000);
+      const m = Math.floor(totalSec / 60);
+      const s = totalSec % 60;
+      return String(m).padStart(2,'0') + ':' + String(s).padStart(2,'0');
+    }
+
+    function startTimer(){
+      if (timerRunning) return;
+      timerRunning = true;
+      timerStart = Date.now();
+      timerInterval = setInterval(()=>{
+        timerEl.textContent = formatTime(Date.now() - timerStart);
+      }, 250);
+      btnTimer.textContent = '⏸';
+    }
+
+    function pauseTimer(){
+      if (!timerRunning) return;
+      timerRunning = false;
+      clearInterval(timerInterval);
+      timerInterval = null;
+      btnTimer.textContent = '⏱';
+    }
+
+    function toggleTimer(){
+      if (timerRunning) pauseTimer();
+      else startTimer();
+    }
+
+    // ===== Presenter View =====
+    let presenterWin = null;
+
+    function openPresenter(){
+      const w = 1100, h = 650;
+      const left = Math.max(0, Math.floor((screen.width - w)/2));
+      const top = Math.max(0, Math.floor((screen.height - h)/2));
+      presenterWin = window.open('', 'PresenterView', `width=${w},height=${h},left=${left},top=${top}`);
+
+      if (!presenterWin) return;
+
+      presenterWin.document.write(`
+        <!doctype html>
+        <html lang="vi">
+        <head>
+          <meta charset="utf-8"/>
+          <meta name="viewport" content="width=device-width, initial-scale=1"/>
+          <title>Presenter View</title>
+          <style>
+            body{ margin:0; font-family: -apple-system,BlinkMacSystemFont,Segoe UI,Roboto,Helvetica,Arial; background:#0b0b0c; color:#fff; }
+            .wrap{ display:grid; grid-template-columns: 1.15fr 0.85fr; gap:12px; padding:12px; height:100vh; box-sizing:border-box; }
+            .card{ background: rgba(255,255,255,0.06); border:1px solid rgba(255,255,255,0.10); border-radius:16px; overflow:hidden; }
+            .head{ padding:10px 12px; border-bottom:1px solid rgba(255,255,255,0.10); display:flex; justify-content:space-between; align-items:center; }
+            .head strong{ text-transform:uppercase; letter-spacing:1px; font-size:12px; opacity:.9; }
+            .body{ padding:12px; }
+            .k{ font-variant-numeric: tabular-nums; font-weight:900; }
+            .note{ white-space: pre-wrap; line-height:1.55; color: rgba(255,255,255,0.88); font-size: 14px; }
+            .mini{ color: rgba(255,255,255,0.72); font-size: 13px; line-height:1.35; }
+            .row{ display:grid; grid-template-rows: 1fr 1fr; gap:12px; }
+          </style>
+        </head>
+        <body>
+          <div class="wrap">
+            <div class="row">
+              <div class="card">
+                <div class="head"><strong>Current</strong><span class="k" id="curNo">—</span></div>
+                <div class="body">
+                  <div class="mini" id="curTitle">—</div>
+                  <div class="mini" id="curSub" style="margin-top:8px; opacity:.85;">—</div>
+                </div>
+              </div>
+              <div class="card">
+                <div class="head"><strong>Next</strong><span class="k" id="nextNo">—</span></div>
+                <div class="body">
+                  <div class="mini" id="nextTitle">—</div>
+                  <div class="mini" id="nextSub" style="margin-top:8px; opacity:.85;">—</div>
+                </div>
+              </div>
+            </div>
+
+            <div class="card">
+              <div class="head"><strong>Notes</strong><span class="k" id="time">00:00</span></div>
+              <div class="body">
+                <div class="note" id="notes">—</div>
+                <div class="mini" style="margin-top:12px; opacity:.65;">
+                  Shortcuts: Space/→ next, ← prev, F fullscreen, O overview, N notes
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <script>
+            window.addEventListener('message', (ev) => {
+              if (!ev.data || ev.data.type !== 'PRES_SYNC') return;
+              const d = ev.data.payload;
+              document.getElementById('curNo').textContent = d.curNo;
+              document.getElementById('curTitle').textContent = d.curTitle;
+              document.getElementById('curSub').textContent = d.curSub;
+              document.getElementById('nextNo').textContent = d.nextNo;
+              document.getElementById('nextTitle').textContent = d.nextTitle;
+              document.getElementById('nextSub').textContent = d.nextSub;
+              document.getElementById('notes').textContent = d.notes || '—';
+              document.getElementById('time').textContent = d.time;
+            });
+          <\/script>
+        </body>
+        </html>
+      `);
+
+      presenterWin.document.close();
+      broadcastPresenter();
+    }
+
+    function broadcastPresenter(){
+      if (!presenterWin || presenterWin.closed) return;
+
+      const curSlide = slides[current];
+      const nextSlide = slides[clampIndex(current + 1)];
+
+      presenterWin.postMessage({
+        type: 'PRES_SYNC',
+        payload: {
+          curNo: `${current + 1} / ${slides.length}`,
+          curTitle: extractTitle(curSlide),
+          curSub: extractSub(curSlide),
+          nextNo: `${Math.min(current + 2, slides.length)} / ${slides.length}`,
+          nextTitle: extractTitle(nextSlide),
+          nextSub: extractSub(nextSlide),
+          notes: getNotes(curSlide),
+          time: timerEl.textContent
+        }
+      }, '*');
+    }
+
+    // ===== Wiring UI =====
+    function init(){
+      slides.forEach((s,i)=> s.classList.toggle('active', i===0));
+      buildDots();
+      buildThumbnails();
+      syncUI();
+    }
+
+    btnPrev.addEventListener('click', prev);
+    btnNext.addEventListener('click', next);
+
+    btnNav.addEventListener('click', ()=>{ if (overviewOn) closeOverview(); togglePanel(panelNav); });
+    btnNotes.addEventListener('click', ()=>{ if (overviewOn) closeOverview(); togglePanel(panelNotes); });
+    btnCloseNav.addEventListener('click', closePanels);
+    btnCloseNotes.addEventListener('click', closePanels);
+
+    btnOverview.addEventListener('click', toggleOverview);
+    overlay.addEventListener('click', ()=>{
+      closePanels();
+      if (overviewOn) closeOverview();
+    });
+
+    btnFull.addEventListener('click', toggleFullscreen);
+    btnPresenter.addEventListener('click', openPresenter);
+
+    btnGo.addEventListener('click', ()=>{
+      const n = parseInt(gotoInput.value, 10);
+      if (!Number.isFinite(n)) return;
+      closePanels();
+      if (overviewOn) closeOverview();
+      setActive(n - 1);
+    });
+    gotoInput.addEventListener('keydown', (e)=>{
+      if (e.key === 'Enter') btnGo.click();
+    });
+
+    btnTimer.addEventListener('click', toggleTimer);
+
+    // ===== Keyboard shortcuts =====
+    document.addEventListener('keydown', (e) => {
+      const tag = (e.target && e.target.tagName) ? e.target.tagName.toLowerCase() : '';
+      const typing = (tag === 'input' || tag === 'textarea');
+
+      if (!typing && (e.code === 'Space' || e.code === 'ArrowRight')) {
+        e.preventDefault(); closePanels(); if (overviewOn) closeOverview(); next();
+      } else if (!typing && e.code === 'ArrowLeft') {
+        e.preventDefault(); closePanels(); if (overviewOn) closeOverview(); prev();
+      } else if (!typing && (e.key === 'o' || e.key === 'O')) {
+        e.preventDefault(); toggleOverview();
+      } else if (!typing && (e.key === 'n' || e.key === 'N')) {
+        e.preventDefault(); if (overviewOn) closeOverview(); togglePanel(panelNotes);
+      } else if (!typing && (e.key === 'g' || e.key === 'G')) {
+        e.preventDefault();
+        closePanels(); if (overviewOn) closeOverview();
+        gotoInput.focus(); gotoInput.select();
+      } else if (!typing && (e.key === 'f' || e.key === 'F')) {
+        e.preventDefault(); toggleFullscreen();
+      } else if (!typing && (e.key === 'p' || e.key === 'P')) {
+        e.preventDefault(); openPresenter();
+      } else if (!typing && e.key === 'Escape') {
+        closePanels(); if (overviewOn) closeOverview();
+      }
+    }, { passive: false });
+
+    // ===== Click navigation (right half = next) =====
+    document.addEventListener('click', (e) => {
+      if (e.target.closest('.pres-toolbar') || e.target.closest('.pres-panel') || e.target.closest('.overlay')) return;
+      if (overviewOn) return;
+      if (isAnimating) return;
+      if (e.clientX > window.innerWidth / 2) next(); else prev();
+    });
+
+    // ===== Touch swipe =====
+    let touchStartX = 0;
+    document.addEventListener('touchstart', e => {
+      touchStartX = e.changedTouches[0].screenX;
+    }, { passive: true });
+
+    document.addEventListener('touchend', e => {
+      if (overviewOn) return;
+      const touchEndX = e.changedTouches[0].screenX;
+      const dx = touchStartX - touchEndX;
+      if (Math.abs(dx) < 50) return;
+      if (dx > 0) next(); else prev();
+    }, { passive: true });
+
+    // Keep presenter in sync (timer updates too)
+    setInterval(broadcastPresenter, 500);
+
+    init();
+  </script>
+</body>
+</html>
